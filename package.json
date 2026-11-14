@@ -1,0 +1,18 @@
+{
+  "name": "bhavyas-ai-agent",
+  "version": "1.0.0",
+  "description": "Bhavya's AI Agent Desktop Workspace",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "allowScripts": {
+    "electron": true
+  },
+  "devDependencies": {
+    "electron": "^31.0.0"
+  }
+}

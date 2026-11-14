@@ -1,0 +1,9 @@
+node_modules
+.git
+main.js
+package.json
+package-lock.json
+configure_ngrok.bat
+share_portal.bat
+start.bat
+chat_histories.json

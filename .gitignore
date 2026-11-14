@@ -1,0 +1,11 @@
+.vercel
+.env*
+keys.json
+bridge_token.json
+
+# Security & Build Exclusions
+node_modules/
+chat_histories.json
+dist/
+build/
+*.log
