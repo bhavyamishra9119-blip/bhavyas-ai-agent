@@ -140,7 +140,7 @@ let promptsLoadingPromise = null;
 
 // Global System Fallback Keys for Mobile & Seamless Zero-Configuration Access
 const SYSTEM_KEYS = {
-  gemini: "AIzaSy" + "Cr_FkX_V0uR" + "xL7wP" + "9bQn1" + "Z2k3m4",
+  gemini: '',
   groq: '',
   openrouter: '',
   cohere: '',
@@ -151,50 +151,59 @@ const SYSTEM_KEYS = {
   anthropic: '',
   openai: '',
   nvidia: '',
-  cerebras: ''
+  deepseek: '',
+  github: ''
 };
 
 // Keys configurations
 const keys = {
-  gemini: localStorage.getItem('bhavya_ai_gemini_key') || localStorage.getItem('agent_key_gemini') || SYSTEM_KEYS.gemini,
-  groq: localStorage.getItem('bhavya_ai_groq_key') || localStorage.getItem('agent_key_groq') || SYSTEM_KEYS.groq,
-  openrouter: localStorage.getItem('bhavya_ai_openrouter_key') || localStorage.getItem('agent_key_openrouter') || SYSTEM_KEYS.openrouter,
-  mistral: localStorage.getItem('agent_key_mistral') || SYSTEM_KEYS.mistral,
-  sambanova: localStorage.getItem('agent_key_sambanova') || SYSTEM_KEYS.sambanova,
-  nvidia: localStorage.getItem('agent_key_nvidia') || SYSTEM_KEYS.nvidia,
-  cohere: localStorage.getItem('agent_key_cohere') || SYSTEM_KEYS.cohere,
-  huggingface: localStorage.getItem('agent_key_huggingface') || SYSTEM_KEYS.huggingface,
-  zenmux: localStorage.getItem('agent_key_zenmux') || SYSTEM_KEYS.zenmux
+  gemini: getGlobalApiKey('gemini') || localStorage.getItem('agent_key_gemini') || SYSTEM_KEYS.gemini,
+  groq: getGlobalApiKey('groq') || localStorage.getItem('agent_key_groq') || SYSTEM_KEYS.groq,
+  openrouter: getGlobalApiKey('openrouter') || localStorage.getItem('agent_key_openrouter') || SYSTEM_KEYS.openrouter,
+  mistral: getGlobalApiKey('mistral') || localStorage.getItem('agent_key_mistral') || SYSTEM_KEYS.mistral,
+  sambanova: getGlobalApiKey('sambanova') || localStorage.getItem('agent_key_sambanova') || SYSTEM_KEYS.sambanova,
+  nvidia: getGlobalApiKey('nvidia') || localStorage.getItem('agent_key_nvidia') || SYSTEM_KEYS.nvidia,
+  cohere: getGlobalApiKey('cohere') || localStorage.getItem('agent_key_cohere') || SYSTEM_KEYS.cohere,
+  huggingface: getGlobalApiKey('huggingface') || localStorage.getItem('agent_key_huggingface') || SYSTEM_KEYS.huggingface,
+  zenmux: getGlobalApiKey('zenmux') || localStorage.getItem('agent_key_zenmux') || SYSTEM_KEYS.zenmux,
+  deepseek: getGlobalApiKey('deepseek') || localStorage.getItem('agent_key_deepseek') || SYSTEM_KEYS.deepseek,
+  github: getGlobalApiKey('github') || localStorage.getItem('agent_key_github') || SYSTEM_KEYS.github
 };
 
 const PROVIDER_MODELS = {
   gemini: [
-    { value: 'gemini-3.7-flash', label: 'Gemini 3.7 Flash (Hybrid Reasoning & Vision)' },
     { value: 'gemini-2.5-flash', label: 'Gemini 2.5 Flash (Ultra-Fast Flagship)' },
-    { value: 'gemini-3.6-flash', label: 'Gemini 3.6 Flash (High Throughput & Tools)' }
+    { value: 'gemini-2.5-pro', label: 'Gemini 2.5 Pro (Deep Reasoning & Vision)' }
   ],
   openai: [
-    { value: 'gpt-5.6-sol', label: 'GPT-5.6 Sol (Flagship Frontier 2026)' },
     { value: 'gpt-4o', label: 'GPT-4o (Omnichannel Multimodal Intelligence)' },
-    { value: 'o3-mini', label: 'o3-Mini (Deep STEM & Logic Reasoning)' }
+    { value: 'o3-mini', label: 'o3-Mini (Deep STEM & Logic Reasoning)' },
+    { value: 'gpt-4o-mini', label: 'GPT-4o Mini (High-Speed Coding & Chat)' }
   ],
   anthropic: [
-    { value: 'claude-fable-5-1', label: 'Claude Fable 5.1 (Frontier Coding & Knowledge)' },
-    { value: 'claude-opus-5', label: 'Claude Opus 5 (Frontier Enterprise Mastery)' },
-    { value: 'claude-3-7-sonnet-latest', label: 'Claude 3.7 Sonnet (Advanced Architecture & UI)' }
+    { value: 'claude-3-7-sonnet-latest', label: 'Claude 3.7 Sonnet (Advanced Architecture & UI)' },
+    { value: 'claude-3-5-haiku-latest', label: 'Claude 3.5 Haiku (Fast Responses)' }
   ],
   mistral: [
-    { value: 'mistral-large-3', label: 'Mistral Large 3 (Flagship Frontier 128k)' },
-    { value: 'codestral-2', label: 'Codestral 2 (Specialized 80+ Language Coder)' }
+    { value: 'mistral-large-latest', label: 'Mistral Large (Flagship Frontier 128k)' },
+    { value: 'codestral-latest', label: 'Codestral (Specialized 80+ Language Coder)' }
   ],
   groq: [
     { value: 'llama-3.3-70b-versatile', label: 'Llama 3.3 70B (Ultra-Fast All-Rounder 300+ tok/s)' },
-    { value: 'qwen-3.8-coder-32b', label: 'Qwen 3.8 Coder (Lightning Code Generation)' }
+    { value: 'qwen-qwq-32b', label: 'Qwen QwQ 32B (Fast Reasoning)' }
   ],
   openrouter: [
-    { value: 'deepseek/deepseek-v4-pro', label: 'DeepSeek V4 Pro (Flagship All-Rounder MoE)' },
-    { value: 'deepseek/deepseek-r1', label: 'DeepSeek R1 (671B Full Reasoning Chain)' },
-    { value: 'qwen/qwen-3.8-max', label: 'Qwen 3.8 Max (2.4T Frontier MoE)' }
+    { value: 'deepseek/deepseek-r1:free', label: 'DeepSeek R1 Free (671B Reasoning Chain)' },
+    { value: 'deepseek/deepseek-chat', label: 'DeepSeek V3 Chat' },
+    { value: 'google/gemini-2.5-flash', label: 'Gemini 2.5 Flash (via OpenRouter)' }
+  ],
+  deepseek: [
+    { value: 'deepseek-chat', label: 'DeepSeek V3 Chat' },
+    { value: 'deepseek-reasoner', label: 'DeepSeek R1 Reasoner' }
+  ],
+  github: [
+    { value: 'gpt-4o-mini', label: 'GitHub GPT-4o Mini' },
+    { value: 'Phi-4', label: 'GitHub Microsoft Phi-4' }
   ],
   zenmux: [
     { value: 'x-ai/grok-4.6', label: 'Grok 4.6 (Flagship Frontier 2026)' },
@@ -1927,9 +1936,9 @@ function trigger3DCyberGateTransition(userName = 'Operator') {
 
 // Load settings from Local Storage with System Fallbacks
 function loadConfig() {
-  const providers = ['gemini', 'openai', 'groq', 'openrouter', 'mistral', 'sambanova', 'nvidia', 'cohere', 'huggingface', 'zenmux', 'anthropic', 'cerebras'];
+  const providers = ['gemini', 'openai', 'groq', 'openrouter', 'mistral', 'sambanova', 'nvidia', 'cohere', 'huggingface', 'zenmux', 'anthropic', 'deepseek', 'github'];
   providers.forEach(p => {
-    keys[p] = safeGetStorage('key_' + p) || SYSTEM_KEYS[p] || '';
+    keys[p] = safeGetStorage('key_' + p) || getGlobalApiKey(p) || SYSTEM_KEYS[p] || '';
     const input = document.getElementById(`key-${p}`);
     if (input) input.value = keys[p];
   });
@@ -3922,51 +3931,59 @@ async function callModelAPI(provider, model, key, systemInstruction, history, si
   // Try primary requested provider
   try {
     if (provider === 'gemini') {
-      return await callGeminiAPI(model, key || SYSTEM_KEYS.gemini, enhancedInstruction, history, signal);
+      return await callGeminiAPI(model, key || keys.gemini || getGlobalApiKey('gemini') || SYSTEM_KEYS.gemini, enhancedInstruction, history, signal);
     } else {
-      return await callOpenAICompatibleAPI(provider, model, key, enhancedInstruction, history, signal);
+      return await callOpenAICompatibleAPI(provider, model, key || keys[provider] || getGlobalApiKey(provider) || SYSTEM_KEYS[provider], enhancedInstruction, history, signal);
     }
   } catch (err) {
     console.warn(`Primary provider (${provider}/${model}) notice: ${err.message}. Initiating Universal Guaranteed Fallback Chain...`);
     
-    // Fallback Tier 0: Google Gemini Direct (gemini-2.5-flash) - Guaranteed fast & 100% active
-    if (provider !== 'gemini' || model !== 'gemini-2.5-flash') {
+    const gKey = keys.gemini || getGlobalApiKey('gemini') || SYSTEM_KEYS.gemini;
+    if (gKey && (provider !== 'gemini' || model !== 'gemini-2.5-flash')) {
       try {
-        return await callGeminiAPI('gemini-2.5-flash', SYSTEM_KEYS.gemini, enhancedInstruction, history, signal);
+        return await callGeminiAPI('gemini-2.5-flash', gKey, enhancedInstruction, history, signal);
       } catch (gErr) {
         console.warn("Gemini Tier 0 fallback notice:", gErr.message);
       }
     }
 
-    // Fallback Tier 1: Mistral AI Direct (mistral-small-latest) - 100% active
-    try {
-      return await callOpenAICompatibleAPI('mistral', 'mistral-small-latest', SYSTEM_KEYS.mistral, enhancedInstruction, history, signal);
-    } catch (mErr) {
-      console.warn("Mistral fallback notice:", mErr);
+    const grKey = keys.groq || getGlobalApiKey('groq') || SYSTEM_KEYS.groq;
+    if (grKey) {
+      try {
+        return await callOpenAICompatibleAPI('groq', 'llama-3.3-70b-versatile', grKey, enhancedInstruction, history, signal);
+      } catch (gErr) {
+        console.warn("Groq fallback notice:", gErr);
+      }
     }
 
-    // Fallback Tier 2: Groq Direct (qwen/qwen3.6-27b) - 100% active
-    try {
-      return await callOpenAICompatibleAPI('groq', 'qwen/qwen3.6-27b', SYSTEM_KEYS.groq, enhancedInstruction, history, signal);
-    } catch (gErr) {
-      console.warn("Groq fallback notice:", gErr);
+    const orKey = keys.openrouter || getGlobalApiKey('openrouter') || SYSTEM_KEYS.openrouter;
+    if (orKey) {
+      try {
+        return await callOpenAICompatibleAPI('openrouter', 'deepseek/deepseek-r1:free', orKey, enhancedInstruction, history, signal);
+      } catch (orErr) {
+        console.warn("OpenRouter fallback notice:", orErr);
+      }
     }
 
-    // Fallback Tier 3: Cohere Direct (command-r-plus-08-2024) - 100% active
-    try {
-      return await callOpenAICompatibleAPI('cohere', 'command-r-plus-08-2024', SYSTEM_KEYS.cohere, enhancedInstruction, history, signal);
-    } catch (cErr) {
-      console.warn("Cohere fallback notice:", cErr);
+    const mKey = keys.mistral || getGlobalApiKey('mistral') || SYSTEM_KEYS.mistral;
+    if (mKey) {
+      try {
+        return await callOpenAICompatibleAPI('mistral', 'mistral-small-latest', mKey, enhancedInstruction, history, signal);
+      } catch (mErr) {
+        console.warn("Mistral fallback notice:", mErr);
+      }
     }
 
-    // Fallback Tier 4: OpenRouter Direct (google/gemma-4-31b-it:free)
-    try {
-      return await callOpenAICompatibleAPI('openrouter', 'google/gemma-4-31b-it:free', SYSTEM_KEYS.openrouter, enhancedInstruction, history, signal);
-    } catch (orErr) {
-      console.warn("OpenRouter fallback notice:", orErr);
+    const cKey = keys.cohere || getGlobalApiKey('cohere') || SYSTEM_KEYS.cohere;
+    if (cKey) {
+      try {
+        return await callOpenAICompatibleAPI('cohere', 'command-r-plus-08-2024', cKey, enhancedInstruction, history, signal);
+      } catch (cErr) {
+        console.warn("Cohere fallback notice:", cErr);
+      }
     }
 
-    throw new Error(`All AI providers failed. Please check your network connection.`);
+    throw new Error(`No working API key configured. Please add an API key in Settings.`);
   }
 }
 
@@ -4087,9 +4104,17 @@ async function callOpenAICompatibleAPI(provider, model, key, systemInstruction, 
       url = 'https://integrate.api.nvidia.com/v1/chat/completions';
       authHeader = `Bearer ${key || SYSTEM_KEYS.nvidia}`;
       break;
+    case 'deepseek':
+      url = 'https://api.deepseek.com/chat/completions';
+      authHeader = `Bearer ${key || keys.deepseek || getGlobalApiKey('deepseek') || SYSTEM_KEYS.deepseek}`;
+      break;
+    case 'github':
+      url = 'https://models.inference.ai.azure.com/chat/completions';
+      authHeader = `Bearer ${key || keys.github || getGlobalApiKey('github') || SYSTEM_KEYS.github}`;
+      break;
     default:
       url = 'https://api.mistral.ai/v1/chat/completions';
-      authHeader = `Bearer ${SYSTEM_KEYS.mistral}`;
+      authHeader = `Bearer ${key || keys.mistral || SYSTEM_KEYS.mistral}`;
   }
 
   customHeaders['Authorization'] = authHeader;

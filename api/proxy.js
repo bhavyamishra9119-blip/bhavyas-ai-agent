@@ -10,7 +10,8 @@ const keys = {
   nvidiaKey: process.env.NVIDIA_API_KEY || "",
   anthropicKey: process.env.ANTHROPIC_API_KEY || "",
   openaiKey: process.env.OPENAI_API_KEY || "",
-  cerebrasKey: process.env.CEREBRAS_API_KEY || ""
+  deepseekKey: process.env.DEEPSEEK_API_KEY || "",
+  githubKey: process.env.GITHUB_API_KEY || ""
 };
 
 export const config = {
@@ -28,7 +29,8 @@ const PROVIDER_TARGETS = {
   nvidia: { host: 'https://integrate.api.nvidia.com', prefix: '/v1' },
   anthropic: { host: 'https://api.anthropic.com', prefix: '' },
   openai: { host: 'https://api.openai.com', prefix: '/v1' },
-  cerebras: { host: 'https://api.cerebras.ai', prefix: '' },
+  deepseek: { host: 'https://api.deepseek.com', prefix: '' },
+  github: { host: 'https://models.inference.ai.azure.com', prefix: '' },
   gemini: { host: 'https://generativelanguage.googleapis.com', prefix: '' }
 };
 
@@ -44,7 +46,8 @@ const PROVIDER_ENV_KEYS = {
   anthropic: 'ANTHROPIC_API_KEY',
   openai: 'OPENAI_API_KEY',
   gemini: 'GEMINI_API_KEY',
-  cerebras: 'CEREBRAS_API_KEY'
+  deepseek: 'DEEPSEEK_API_KEY',
+  github: 'GITHUB_API_KEY'
 };
 
 // In-memory rate limiting (per Edge instance)
@@ -98,7 +101,8 @@ export default async function handler(req) {
       anthropicKey: process.env.ANTHROPIC_API_KEY || keys.anthropicKey,
       openaiKey: process.env.OPENAI_API_KEY || keys.openaiKey || keys.openAIKey,
       openAIKey: process.env.OPENAI_API_KEY || keys.openaiKey || keys.openAIKey,
-      cerebrasKey: process.env.CEREBRAS_API_KEY || keys.cerebrasKey
+      deepseekKey: process.env.DEEPSEEK_API_KEY || keys.deepseekKey,
+      githubKey: process.env.GITHUB_API_KEY || keys.githubKey
     };
     return new Response(JSON.stringify(keysResponse), {
       status: 200,
