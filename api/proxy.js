@@ -1,17 +1,17 @@
 const keys = {
-  geminiKey: process.env.GEMINI_API_KEY || "",
-  groqKey: process.env.GROQ_API_KEY || "",
-  openRouterKey: process.env.OPENROUTER_API_KEY || "",
-  cohereKey: process.env.COHERE_API_KEY || "",
-  huggingFaceKey: process.env.HUGGINGFACE_API_KEY || "",
-  mistralKey: process.env.MISTRAL_API_KEY || "",
-  sambaNovaKey: process.env.SAMBANOVA_API_KEY || "",
-  zenMuxKey: process.env.ZENMUX_API_KEY || "",
-  nvidiaKey: process.env.NVIDIA_API_KEY || "",
-  anthropicKey: process.env.ANTHROPIC_API_KEY || "",
-  openaiKey: process.env.OPENAI_API_KEY || "",
-  deepseekKey: process.env.DEEPSEEK_API_KEY || "",
-  githubKey: process.env.GITHUB_API_KEY || ""
+  geminiKey: process.env.GEMINI_API_KEY || process.env.Gemini_Key || "",
+  groqKey: process.env.GROQ_API_KEY || process.env.Groq_Key || "",
+  openRouterKey: process.env.OPENROUTER_API_KEY || process.env.OpenRouter_Key || "",
+  cohereKey: process.env.COHERE_API_KEY || process.env.Cohere_Key || "",
+  huggingFaceKey: process.env.HUGGINGFACE_API_KEY || process.env.HuggingFace_Key || "",
+  mistralKey: process.env.MISTRAL_API_KEY || process.env.Mistral_Key || "",
+  sambaNovaKey: process.env.SAMBANOVA_API_KEY || process.env.SambaNova_Key || "",
+  zenMuxKey: process.env.ZENMUX_API_KEY || process.env.Zenmux_Key || process.env.ZenMux_Key || "",
+  nvidiaKey: process.env.NVIDIA_API_KEY || process.env.NVIDIA_Key || "",
+  anthropicKey: process.env.ANTHROPIC_API_KEY || process.env.Anthropic_Key || "",
+  openaiKey: process.env.OPENAI_API_KEY || process.env.OpenAI_Key || "",
+  deepseekKey: process.env.DEEPSEEK_API_KEY || process.env.DeepSeek_Key || "",
+  githubKey: process.env.GITHUB_API_KEY || process.env.GitHub_Key || ""
 };
 
 export const config = {

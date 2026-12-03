@@ -4013,15 +4013,13 @@ async function callGeminiAPI(model, key, systemInstruction, history, signal) {
     };
   });
 
-  let validModel = 'gemini-3.7-flash';
+  let validModel = 'gemini-2.5-flash';
   if (model) {
     const clean = model.trim();
-    if (clean === 'gemini-3.7-flash' || clean === 'gemini-2.5-flash' || clean === 'gemini-3.6-flash') {
+    if (clean === 'gemini-2.5-flash' || clean === 'gemini-2.5-pro') {
       validModel = clean;
     } else if (clean.includes('pro')) {
-      validModel = 'gemini-2.5-flash';
-    } else if (clean.includes('flash') || clean.includes('lite') || clean.includes('gemini')) {
-      validModel = 'gemini-3.7-flash';
+      validModel = 'gemini-2.5-pro';
     } else {
       validModel = 'gemini-2.5-flash';
     }
