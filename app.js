@@ -4051,7 +4051,8 @@ async function callGeminiAPI(model, key, systemInstruction, history, signal) {
     },
     generationConfig: {
       temperature: 0.2,
-      maxOutputTokens: 8192
+      maxOutputTokens: 8192,
+      ...(validModel === 'gemini-2.5-flash' ? { thinkingConfig: { thinkingBudget: 0 } } : {})
     }
   };
 
