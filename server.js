@@ -244,14 +244,11 @@ const server = http.createServer((req, res) => {
   const proxyTargets = {
     '/api/nvidia': { host: 'integrate.api.nvidia.com', pathPrefix: '/v1' },
     '/api/cohere': { host: 'api.cohere.com', pathPrefix: '' },
-    '/api/sambanova': { host: 'api.sambanova.ai', pathPrefix: '' },
-    '/api/huggingface': { host: 'router.huggingface.co', pathPrefix: '' },
     '/api/groq': { host: 'api.groq.com', pathPrefix: '' },
     '/api/mistral': { host: 'api.mistral.ai', pathPrefix: '' },
     '/api/zenmux': { host: 'zenmux.ai', pathPrefix: '' },
     '/api/openrouter': { host: 'openrouter.ai', pathPrefix: '' },
-    '/api/anthropic': { host: 'api.anthropic.com', pathPrefix: '' },
-    '/api/openai': { host: 'api.openai.com', pathPrefix: '/v1' }
+    '/api/github': { host: 'models.github.ai', pathPrefix: '/inference' }
   };
 
   const matchingProxyKey = Object.keys(proxyTargets).find(key => req.url.startsWith(key));

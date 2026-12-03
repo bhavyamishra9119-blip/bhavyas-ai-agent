@@ -737,7 +737,7 @@
           <div class="tour-slide hidden-right" data-slide="2">
             <div class="tour-icon">⚡</div>
             <h2 class="tour-title">Multi-Provider Core</h2>
-            <p class="tour-desc">Switch instantly between top models from Gemini, Groq, DeepSeek, GitHub Models, OpenRouter, Anthropic, and OpenAI. Run sub-second parallel swarm sessions.</p>
+            <p class="tour-desc">Switch instantly between top free models from Gemini, Groq, GitHub Models, OpenRouter, Mistral, NVIDIA NIM, ZenMux, and Cohere. Run sub-second parallel swarm sessions.</p>
           </div>
           <!-- Slide 3 -->
           <div class="tour-slide hidden-right" data-slide="3">
@@ -944,12 +944,12 @@
             <div class="model-selector-group">
               <select id="chat-provider-select" class="select-premium">
                 <option value="gemini">Google Gemini (Default)</option>
-                <option value="openai">OpenAI</option>
-                <option value="anthropic">Anthropic Claude</option>
-                <option value="mistral">Mistral AI</option>
                 <option value="groq">Groq LPU (Ultra-Fast)</option>
-                <option value="openrouter">DeepSeek & Qwen (OpenRouter)</option>
-                <option value="zenmux">xAI Grok</option>
+                <option value="openrouter">OpenRouter (Auto-Free)</option>
+                <option value="mistral">Mistral AI</option>
+                <option value="nvidia">NVIDIA NIM</option>
+                <option value="github">GitHub Models</option>
+                <option value="zenmux">ZenMux (Free)</option>
                 <option value="cohere">Cohere</option>
               </select>
               <select id="chat-model-select" class="select-premium">
@@ -1195,10 +1195,6 @@
             <input type="password" id="key-mistral" placeholder="Mistral API Key...">
           </div>
           <div class="form-group">
-            <label for="key-sambanova">SambaNova API Key</label>
-            <input type="password" id="key-sambanova" placeholder="SambaNova API Key...">
-          </div>
-          <div class="form-group">
             <label for="key-nvidia">NVIDIA API Key</label>
             <input type="password" id="key-nvidia" placeholder="nvapi-...">
           </div>
@@ -1207,24 +1203,10 @@
             <input type="password" id="key-cohere" placeholder="Cohere API Key...">
           </div>
           <div class="form-group">
-            <label for="key-huggingface">Hugging Face API Key</label>
-            <input type="password" id="key-huggingface" placeholder="hf_...">
-          </div>
-          <div class="form-group">
             <label for="key-zenmux">ZenMux API Key</label>
             <input type="password" id="key-zenmux" placeholder="ZenMux API Key...">
           </div>
           <div class="form-group">
-            <label for="key-anthropic">Anthropic API Key</label>
-            <input type="password" id="key-anthropic" placeholder="sk-ant-api03-...">
-          </div>
-          <div class="form-group">
-            <label for="key-openai">OpenAI API Key</label>
-            <input type="password" id="key-openai" placeholder="sk-proj-...">
-          </div>
-          <div class="form-group">
-            <label for="key-deepseek">DeepSeek API Key</label>
-            <input type="password" id="key-deepseek" placeholder="sk-...">
             <label for="key-github">GitHub Models Token</label>
             <input type="password" id="key-github" placeholder="ghp_...">
           </div>

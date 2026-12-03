@@ -44,12 +44,6 @@ function getGlobalApiKey(provider) {
   if (p === 'openrouter') {
     return localStorage.getItem('bhavya_ai_openrouter_key') || localStorage.getItem('bhavya_openrouter_key') || localStorage.getItem('tutor_openrouter_key') || '';
   }
-  if (p === 'openai') {
-    return localStorage.getItem('bhavya_ai_openai_key') || localStorage.getItem('bhavya_openai_key') || localStorage.getItem('tutor_openai_key') || '';
-  }
-  if (p === 'anthropic') {
-    return localStorage.getItem('bhavya_ai_anthropic_key') || localStorage.getItem('tutor_anthropic_key') || '';
-  }
   return localStorage.getItem('tutor_' + p + '_key') || '';
 }
 
@@ -145,13 +139,8 @@ const SYSTEM_KEYS = {
   openrouter: '',
   cohere: '',
   mistral: '',
-  sambanova: '',
-  huggingface: '',
   zenmux: '',
-  anthropic: '',
-  openai: '',
   nvidia: '',
-  deepseek: '',
   github: ''
 };
 
@@ -161,12 +150,9 @@ const keys = {
   groq: getGlobalApiKey('groq') || localStorage.getItem('agent_key_groq') || SYSTEM_KEYS.groq,
   openrouter: getGlobalApiKey('openrouter') || localStorage.getItem('agent_key_openrouter') || SYSTEM_KEYS.openrouter,
   mistral: getGlobalApiKey('mistral') || localStorage.getItem('agent_key_mistral') || SYSTEM_KEYS.mistral,
-  sambanova: getGlobalApiKey('sambanova') || localStorage.getItem('agent_key_sambanova') || SYSTEM_KEYS.sambanova,
   nvidia: getGlobalApiKey('nvidia') || localStorage.getItem('agent_key_nvidia') || SYSTEM_KEYS.nvidia,
   cohere: getGlobalApiKey('cohere') || localStorage.getItem('agent_key_cohere') || SYSTEM_KEYS.cohere,
-  huggingface: getGlobalApiKey('huggingface') || localStorage.getItem('agent_key_huggingface') || SYSTEM_KEYS.huggingface,
   zenmux: getGlobalApiKey('zenmux') || localStorage.getItem('agent_key_zenmux') || SYSTEM_KEYS.zenmux,
-  deepseek: getGlobalApiKey('deepseek') || localStorage.getItem('agent_key_deepseek') || SYSTEM_KEYS.deepseek,
   github: getGlobalApiKey('github') || localStorage.getItem('agent_key_github') || SYSTEM_KEYS.github
 };
 
@@ -175,39 +161,27 @@ const PROVIDER_MODELS = {
     { value: 'gemini-2.5-flash', label: 'Gemini 2.5 Flash (Ultra-Fast Flagship)' },
     { value: 'gemini-2.5-pro', label: 'Gemini 2.5 Pro (Deep Reasoning & Vision)' }
   ],
-  openai: [
-    { value: 'gpt-4o', label: 'GPT-4o (Omnichannel Multimodal Intelligence)' },
-    { value: 'o3-mini', label: 'o3-Mini (Deep STEM & Logic Reasoning)' },
-    { value: 'gpt-4o-mini', label: 'GPT-4o Mini (High-Speed Coding & Chat)' }
-  ],
-  anthropic: [
-    { value: 'claude-3-7-sonnet-latest', label: 'Claude 3.7 Sonnet (Advanced Architecture & UI)' },
-    { value: 'claude-3-5-haiku-latest', label: 'Claude 3.5 Haiku (Fast Responses)' }
-  ],
   mistral: [
-    { value: 'mistral-large-latest', label: 'Mistral Large (Flagship Frontier 128k)' },
-    { value: 'codestral-latest', label: 'Codestral (Specialized 80+ Language Coder)' }
+    { value: 'codestral-latest', label: 'Codestral (Specialized 80+ Language Coder)' },
+    { value: 'open-mistral-nemo', label: 'Mistral Nemo (Fast Free-Tier Chat)' }
   ],
   groq: [
-    { value: 'openai/gpt-oss-120b', label: 'Llama 3.3 70B (Ultra-Fast All-Rounder 300+ tok/s)' },
-    { value: 'qwen/qwen3.8-27b', label: 'Qwen QwQ 32B (Fast Reasoning)' }
+    { value: 'openai/gpt-oss-120b', label: 'GPT OSS 120B (Ultra-Fast All-Rounder)' },
+    { value: 'qwen/qwen3.8-27b', label: 'Qwen 3.8 27B (Fast Reasoning)' }
   ],
   openrouter: [
-    { value: 'openrouter/free', label: 'DeepSeek R1 Free (671B Reasoning Chain)' },
-    { value: 'deepseek/deepseek-chat', label: 'DeepSeek V3 Chat' },
+    { value: 'openrouter/free', label: 'OpenRouter Auto-Free (Zero-Cost Router)' },
     { value: 'google/gemini-2.5-flash', label: 'Gemini 2.5 Flash (via OpenRouter)' }
   ],
-  deepseek: [
-    { value: 'deepseek-chat', label: 'DeepSeek V3 Chat' },
-    { value: 'deepseek-reasoner', label: 'DeepSeek R1 Reasoner' }
+  nvidia: [
+    { value: 'nvidia/nemotron-3.5-lightning-30b-a3b', label: 'NVIDIA Nemotron 3.5 Lightning (30B)' }
   ],
   github: [
-    { value: 'gpt-4o-mini', label: 'GitHub GPT-4o Mini' },
+    { value: 'openai/gpt-4o-mini', label: 'GitHub GPT-4o Mini' },
     { value: 'Phi-4', label: 'GitHub Microsoft Phi-4' }
   ],
   zenmux: [
-    { value: 'x-ai/grok-4.6', label: 'Grok 4.6 (Flagship Frontier 2026)' },
-    { value: 'x-ai/grok-3', label: 'Grok 3 (Real-Time World Knowledge)' }
+    { value: 'z-ai/glm-4.7-flash-free', label: 'GLM 4.7 Flash (Free)' }
   ],
   cohere: [
     { value: 'command-r-plus-08-2024', label: 'Command R+ (Enterprise RAG & 100+ Languages)' }
@@ -1936,7 +1910,7 @@ function trigger3DCyberGateTransition(userName = 'Operator') {
 
 // Load settings from Local Storage with System Fallbacks
 function loadConfig() {
-  const providers = ['gemini', 'openai', 'groq', 'openrouter', 'mistral', 'sambanova', 'nvidia', 'cohere', 'huggingface', 'zenmux', 'anthropic', 'deepseek', 'github'];
+  const providers = ['gemini', 'groq', 'openrouter', 'mistral', 'nvidia', 'cohere', 'zenmux', 'github'];
   providers.forEach(p => {
     keys[p] = safeGetStorage('key_' + p) || getGlobalApiKey(p) || SYSTEM_KEYS[p] || '';
     const input = document.getElementById(`key-${p}`);
@@ -2280,13 +2254,10 @@ async function loadKeysFile() {
         groqKey: 'groq',
         openRouterKey: 'openrouter',
         mistralKey: 'mistral',
-        sambaNovaKey: 'sambanova',
         nvidiaKey: 'nvidia',
         cohereKey: 'cohere',
-        huggingFaceKey: 'huggingface',
         zenMuxKey: 'zenmux',
-        anthropicKey: 'anthropic',
-        openAIKey: 'openai'
+        githubKey: 'github'
       };
 
       let changed = false;
@@ -3380,7 +3351,7 @@ async function openChatWorkspace(agent) {
 
 // Save Settings
 function saveSettings() {
-  const providers = ['gemini', 'openai', 'groq', 'openrouter', 'mistral', 'sambanova', 'nvidia', 'cohere', 'huggingface', 'zenmux', 'anthropic'];
+  const providers = ['gemini', 'groq', 'openrouter', 'mistral', 'nvidia', 'cohere', 'zenmux', 'github'];
   providers.forEach(p => {
     const input = document.getElementById(`key-${p}`);
     if (input) {
@@ -4094,17 +4065,13 @@ async function callOpenAICompatibleAPI(provider, model, key, systemInstruction, 
       url = 'https://api.mistral.ai/v1/chat/completions';
       authHeader = `Bearer ${key || SYSTEM_KEYS.mistral}`;
       break;
-    case 'sambanova':
-      url = 'https://api.sambanova.ai/v1/chat/completions';
-      authHeader = `Bearer ${key || SYSTEM_KEYS.sambanova}`;
-      break;
     case 'nvidia':
       url = 'https://integrate.api.nvidia.com/v1/chat/completions';
       authHeader = `Bearer ${key || SYSTEM_KEYS.nvidia}`;
       break;
-    case 'deepseek':
-      url = 'https://api.deepseek.com/chat/completions';
-      authHeader = `Bearer ${key || keys.deepseek || getGlobalApiKey('deepseek') || SYSTEM_KEYS.deepseek}`;
+    case 'zenmux':
+      url = 'https://zenmux.ai/api/v1/chat/completions';
+      authHeader = `Bearer ${key || keys.zenmux || getGlobalApiKey('zenmux') || SYSTEM_KEYS.zenmux}`;
       break;
     case 'github':
       url = 'https://models.github.ai/inference/chat/completions';

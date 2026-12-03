@@ -7,9 +7,8 @@
       if (!d || typeof d !== 'object') return;
       var map = {
         gemini: d.geminiKey, groq: d.groqKey, openrouter: d.openRouterKey,
-        cohere: d.cohereKey, huggingface: d.huggingFaceKey, mistral: d.mistralKey,
-        sambanova: d.sambaNovaKey, zenmux: d.zenMuxKey, nvidia: d.nvidiaKey,
-        anthropic: d.anthropicKey, openai: d.openaiKey, deepseek: d.deepseekKey,
+        cohere: d.cohereKey, mistral: d.mistralKey,
+        zenmux: d.zenMuxKey, nvidia: d.nvidiaKey,
         github: d.githubKey
       };
       Object.keys(map).forEach(function(p) {
