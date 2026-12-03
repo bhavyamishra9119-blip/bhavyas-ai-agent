@@ -30,7 +30,7 @@ const PROVIDER_TARGETS = {
   anthropic: { host: 'https://api.anthropic.com', prefix: '' },
   openai: { host: 'https://api.openai.com', prefix: '/v1' },
   deepseek: { host: 'https://api.deepseek.com', prefix: '' },
-  github: { host: 'https://models.inference.ai.azure.com', prefix: '' },
+  github: { host: 'https://models.github.ai', prefix: '/inference' },
   gemini: { host: 'https://generativelanguage.googleapis.com', prefix: '' }
 };
 

@@ -189,11 +189,11 @@ const PROVIDER_MODELS = {
     { value: 'codestral-latest', label: 'Codestral (Specialized 80+ Language Coder)' }
   ],
   groq: [
-    { value: 'llama-3.3-70b-versatile', label: 'Llama 3.3 70B (Ultra-Fast All-Rounder 300+ tok/s)' },
-    { value: 'qwen-qwq-32b', label: 'Qwen QwQ 32B (Fast Reasoning)' }
+    { value: 'openai/gpt-oss-120b', label: 'Llama 3.3 70B (Ultra-Fast All-Rounder 300+ tok/s)' },
+    { value: 'qwen/qwen3.8-27b', label: 'Qwen QwQ 32B (Fast Reasoning)' }
   ],
   openrouter: [
-    { value: 'deepseek/deepseek-r1:free', label: 'DeepSeek R1 Free (671B Reasoning Chain)' },
+    { value: 'openrouter/free', label: 'DeepSeek R1 Free (671B Reasoning Chain)' },
     { value: 'deepseek/deepseek-chat', label: 'DeepSeek V3 Chat' },
     { value: 'google/gemini-2.5-flash', label: 'Gemini 2.5 Flash (via OpenRouter)' }
   ],
@@ -3728,7 +3728,7 @@ async function callModelWithSelfHealing(provider, model, key, systemPrompt, mess
     const groqKey = keys.groq || SYSTEM_KEYS.groq;
     if (provider !== 'groq' && groqKey) {
       try {
-        const recoveryResponse = await callModelAPI('groq', 'llama-3.3-70b-versatile', groqKey, systemPrompt, messages, signal);
+        const recoveryResponse = await callModelAPI('groq', 'openai/gpt-oss-120b', groqKey, systemPrompt, messages, signal);
         return `> 🛡️ **[Self-Healing Reflex Engaged]**: Primary engine (${provider}/${model}) encountered temporary latency. Execution autonomously recovered via Groq Llama 3.3 70B.\n\n` + recoveryResponse;
       } catch (fbErr1) {
         console.warn('[Self-Healing Reflex Strategy 1 Failed]:', fbErr1);
@@ -3950,7 +3950,7 @@ async function callModelAPI(provider, model, key, systemInstruction, history, si
     const grKey = keys.groq || getGlobalApiKey('groq') || SYSTEM_KEYS.groq;
     if (grKey) {
       try {
-        return await callOpenAICompatibleAPI('groq', 'llama-3.3-70b-versatile', grKey, enhancedInstruction, history, signal);
+        return await callOpenAICompatibleAPI('groq', 'openai/gpt-oss-120b', grKey, enhancedInstruction, history, signal);
       } catch (gErr) {
         console.warn("Groq fallback notice:", gErr);
       }
@@ -3959,7 +3959,7 @@ async function callModelAPI(provider, model, key, systemInstruction, history, si
     const orKey = keys.openrouter || getGlobalApiKey('openrouter') || SYSTEM_KEYS.openrouter;
     if (orKey) {
       try {
-        return await callOpenAICompatibleAPI('openrouter', 'deepseek/deepseek-r1:free', orKey, enhancedInstruction, history, signal);
+        return await callOpenAICompatibleAPI('openrouter', 'openrouter/free', orKey, enhancedInstruction, history, signal);
       } catch (orErr) {
         console.warn("OpenRouter fallback notice:", orErr);
       }
@@ -3968,7 +3968,7 @@ async function callModelAPI(provider, model, key, systemInstruction, history, si
     const mKey = keys.mistral || getGlobalApiKey('mistral') || SYSTEM_KEYS.mistral;
     if (mKey) {
       try {
-        return await callOpenAICompatibleAPI('mistral', 'mistral-small-latest', mKey, enhancedInstruction, history, signal);
+        return await callOpenAICompatibleAPI('mistral', 'codestral-latest', mKey, enhancedInstruction, history, signal);
       } catch (mErr) {
         console.warn("Mistral fallback notice:", mErr);
       }
@@ -4107,7 +4107,7 @@ async function callOpenAICompatibleAPI(provider, model, key, systemInstruction, 
       authHeader = `Bearer ${key || keys.deepseek || getGlobalApiKey('deepseek') || SYSTEM_KEYS.deepseek}`;
       break;
     case 'github':
-      url = 'https://models.inference.ai.azure.com/chat/completions';
+      url = 'https://models.github.ai/inference/chat/completions';
       authHeader = `Bearer ${key || keys.github || getGlobalApiKey('github') || SYSTEM_KEYS.github}`;
       break;
     default:
@@ -4165,9 +4165,9 @@ async function callOpenAICompatibleAPI(provider, model, key, systemInstruction, 
 
   let targetModel = model;
   if (provider === 'groq' && (!targetModel || targetModel.includes('versatile') || targetModel.includes('3.3'))) {
-    targetModel = 'qwen/qwen3.6-27b';
+    targetModel = 'openai/gpt-oss-120b';
   } else if (provider === 'mistral' && (!targetModel || targetModel.includes('mistral-'))) {
-    targetModel = 'mistral-small-latest';
+    targetModel = 'codestral-latest';
   }
 
   const payload = {
